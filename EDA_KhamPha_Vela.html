@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khám phá dữ liệu - Vela Marketplace</title>
+<style>
+  @page {
+    size: A4; margin: 24mm 22mm 22mm 22mm;
+    @top-left  { content: "End-to-End Data Analytics (eDA-2026)"; font: 10pt Cambria, "Times New Roman", serif; color: #7a1f1f; border-bottom: .6pt solid #7a1f1f; vertical-align: bottom; padding-bottom: 2mm; }
+    @top-right { content: "aivietnam.edu.vn"; font: 10pt Cambria, "Times New Roman", serif; color: #7a1f1f; border-bottom: .6pt solid #7a1f1f; vertical-align: bottom; padding-bottom: 2mm; }
+    @bottom-left  { content: "AI VIET NAM"; font: bold 10pt Cambria, "Times New Roman", serif; color: #7a1f1f; border-top: .6pt solid #7a1f1f; vertical-align: top; padding-top: 2mm; }
+    @bottom-right { content: "Trang " counter(page); font: 10pt Cambria, "Times New Roman", serif; color: #7a1f1f; border-top: .6pt solid #7a1f1f; vertical-align: top; padding-top: 2mm; }
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Cambria, "Times New Roman", serif; font-size: 11pt; line-height: 1.45; color: #000; text-align: justify; hyphens: auto; }
+  p { margin: 0 0 6pt; text-indent: 1.4em; }
+  p.ni { text-indent: 0; }
+  h1.title { font-size: 18pt; text-align: center; margin: 6mm 0 3mm; line-height: 1.3; font-weight: bold; }
+  .meta { text-align: center; font-size: 11pt; margin-bottom: 1mm; }
+  .meta2 { text-align: center; font-size: 10.5pt; margin-bottom: 7mm; }
+  .abstract { margin: 0 10mm 6mm; font-size: 10.5pt; }
+  .abstract .lbl { text-align: center; font-weight: bold; margin-bottom: 1.5mm; }
+  .abstract p { text-indent: 0; }
+  h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 4.5mm 0 2mm; break-after: avoid; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
+  table { border-collapse: collapse; margin: 1mm auto 4.5mm; font-size: 9.8pt; break-inside: avoid; width: 100%; }
+  th, td { border: .6pt solid #000; padding: 1.2mm 2mm; vertical-align: top; text-align: left; }
+  th { text-align: center; font-weight: bold; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  td.c { text-align: center; }
+  table.nw td:first-child { white-space: nowrap; }
+  caption { caption-side: top; font-weight: bold; text-align: center; margin-bottom: 1.5mm; font-size: 10.5pt; }
+  figure { margin: 3mm 0 4.5mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 10pt; margin-top: 1.5mm; }
+  ul { margin: 0 0 6pt; padding-left: 7mm; }
+  li { margin-bottom: 2pt; }
+  .note { font-size: 9.5pt; text-indent: 0; }
+</style>
+</head>
+<body>
+
+<h1 class="title">Khám phá dữ liệu đơn hàng của Vela Marketplace<br>giai đoạn 01/2017 - 08/2018</h1>
+<div class="meta">Báo cáo phân tích khám phá dữ liệu (EDA) - Project: Order Fulfilment</div>
+<div class="meta2">Nhóm: Trùm Supplychain</div>
+
+<h2>1. Dữ liệu và phạm vi</h2>
+<p>Dữ liệu lấy từ tệp <code>Vela_P1_Dataset.xlsx</code>, tổ chức theo mô hình sao gồm 3 bảng fact và 5 bảng dim. Bảng trung tâm là <code>fact_orders</code> với 99.441 đơn đặt từ 04/09/2016 đến 17/10/2018.
+Năm 2016 chỉ có 329 đơn, còn tháng 09 - 10/2018 chỉ có 20 đơn. Vì vậy phạm vi phân tích là <b>01/2017 - 08/2018</b>, gồm 99.092 đơn (99,6% tổng số đơn), bao trọn mùa cao điểm 11 - 12/2017.
+Thời gian được tính bằng ngày lịch. Mỗi đơn được chia thành ba chặng: duyệt thanh toán, chuẩn bị và bàn giao tại kho, vận chuyển.
+<b>Biên an toàn</b> là số ngày từ lúc khách nhận hàng đến ngày cam kết; số âm nghĩa là giao trễ.</p>
+
+<h2>2. Chất lượng dữ liệu</h2>
+<p>Tính lại cả 30 kiểm định trong <code>QC_Summary</code>, tất cả đều khớp. Không có khóa trùng, không có khóa ngoại mồ côi. Bảng 1 liệt kê các vấn đề tìm thấy; mỗi vấn đề ảnh hưởng không quá 1,4% số đơn, nên dữ liệu đủ tin cậy để phân tích.</p>
+<table>
+<caption>Bảng 1: Các vấn đề dữ liệu và cách xử lý</caption>
+<tr><th>Vấn đề</th><th class="r" style="width:10%">Số đơn</th><th style="width:44%">Xử lý</th></tr>
+<tr><td>Bàn giao sớm hơn lúc duyệt thanh toán (680 đơn làm chặng kho bị âm)</td><td class="r">1.358</td><td>Giữ lại và gắn cờ; tổng hợp thời gian bằng trung vị</td></tr>
+<tr><td>Bàn giao sớm hơn lúc đặt hàng</td><td class="r">161</td><td>Gắn cờ; không ảnh hưởng đến tỷ lệ giao đúng hạn</td></tr>
+<tr><td>Giao sớm hơn lúc bàn giao</td><td class="r">23</td><td>Gắn cờ như trên</td></tr>
+<tr><td>Đơn <code>delivered</code> nhưng thiếu ngày giao, ngày duyệt hoặc ngày bàn giao</td><td class="r">8 / 14 / 2</td><td>Đơn thiếu ngày giao không tính là đã giao. Đơn thiếu các mốc khác bị loại khỏi phần phân rã chặng</td></tr>
+<tr><td>Đơn bị hủy nhưng có ngày giao</td><td class="r">6</td><td>Xử lý như đơn hủy</td></tr>
+</table>
+
+<h2>3. Khám phá dữ liệu</h2>
+
+<h3>3.1. Trạng thái và quy mô đơn</h3>
+<p>97,1% đơn đã giao. Các trạng thái còn lại gồm: đang vận chuyển 1,1%, không có hàng 0,6%, bị hủy 0,6%.
+Tỷ lệ không có hàng giảm từ 1,65% ở quý 1/2017 xuống 0,13% ở quý 2/2018.
+Đơn hàng thường nhỏ: 96,7% đơn chỉ có một dòng hàng và chỉ 1,3% đơn được xuất từ nhiều kho.
+Giá trị đơn lệch phải: trung vị 86,9 BRL, trung bình 137,7 BRL. Phí vận chuyển trung vị bằng 22% giá trị hàng, tăng lên 31% ở Đông Bắc và 36% ở Bắc.</p>
+
+<h3>3.2. Thời điểm đặt hàng</h3>
+<p>Số đơn mỗi ngày tăng đều qua các tháng (Hình 1a). Ngày Black Friday 24/11/2017 có <b>1.176 đơn</b>, gần gấp 8 lần một ngày bình thường của tháng 10/2017.
+Ngày thường năm 2018 (trung vị 195 - 245 đơn/ngày) đã đông hơn tháng cao điểm 11/2017 (192,5 đơn/ngày). Vì vậy tải trong đợt Black Friday 2018 nhiều khả năng sẽ lớn hơn năm trước.
+Khách đặt nhiều vào đầu tuần và từ trưa đến tối (Hình 1b, 1c).</p>
+<figure><img src="figures/07_nhip_dat_hang.png" style="width:80%"><figcaption>Hình 1: Số đơn theo ngày (a), theo thứ trong tuần (b) và theo giờ đặt (c)</figcaption></figure>
+
+<h3>3.3. Khách hàng, kho và đơn vị vận chuyển</h3>
+<p>Vùng Đông Nam nhận 68,7% số đơn, nhưng các kho ở vùng này xuất tới 83,6% số đơn. Vùng Bắc gần như không có kho, còn Đông Bắc nhận 9,4% số đơn nhưng chỉ xuất 1,6% (Hình 2a).
+Do đó 64% đơn phải giao sang bang khác. Đơn khác bang có thời gian giao trung vị là 13 ngày, gần gấp đôi đơn cùng bang (7 ngày).
+Số đơn tập trung vào một số ít kho: 10% kho lớn nhất chiếm 68% số đơn, trong khi 59% số kho có dưới 10 đơn (Hình 2b). Vì vậy khi so sánh các kho cần đặt ngưỡng cỡ mẫu tối thiểu.
+Về đơn vị vận chuyển, Correios PAC chiếm 48,9% số đơn và Correios SEDEX chiếm 28,0%. Mỗi hãng phục vụ một số vùng khác nhau (ví dụ Carga Sul-Sudeste chỉ chạy Nam và Đông Nam), nên chỉ so sánh các hãng trong cùng một vùng.</p>
+<figure><img src="figures/09_khach_va_kho.png" style="width:80%"><figcaption>Hình 2: Phân bố đơn theo vùng của khách và kho (a) và mức tập trung đơn theo kho (b)</figcaption></figure>
+
+<h3>3.4. Thời gian xử lý đơn so với cam kết</h3>
+<p>Khách nhận hàng sau trung vị 10 ngày, trong khi thời gian cam kết trung vị là 24 ngày. Vì vậy phần lớn đơn đến sớm hơn ngày cam kết.
+Chặng vận chuyển là chặng dài nhất (trung vị 7 ngày, P90 là 19 ngày, tức 90% đơn không quá 19 ngày) và quyết định phần lớn tổng thời gian giao (tương quan Spearman 0,89).
+Chặng duyệt thanh toán và chặng kho thì ngắn: 69% đơn được duyệt ngay trong ngày, chặng kho trung vị 2 ngày.
+Khi đơn bị trễ, mức trễ thường lớn: trung vị 7 ngày.</p>
+<p>Thời gian cam kết <b>thay đổi nhiều qua các tháng</b>: 39 ngày ở 01/2017, khoảng 23 - 24 ngày trong năm 2017, rồi chỉ còn 14 ngày ở 08/2018 (Hình 3).
+Biên an toàn thấp nhất ở ba giai đoạn. Tháng 11/2017 còn 10 ngày, tháng 02 - 03/2018 còn 10 và 8 ngày. Ở hai giai đoạn này, chặng vận chuyển chậm lại: 10% đơn chậm nhất mất từ 22 đến 28 ngày, so với 15 ngày lúc bình thường.
+Tháng 08/2018 giao nhanh hơn, nhưng cam kết bị rút ngắn nên biên an toàn chỉ còn 7 ngày.
+Theo vùng, cam kết dài hơn ở vùng xa (Bắc 37 ngày, Đông Nam 22 ngày). Dù vậy, hơn 10% đơn ở Đông Bắc vẫn bị giao trễ.</p>
+<figure><img src="figures/10_cam_ket_va_thuc_te.png" style="width:80%"><figcaption>Hình 3: Thời gian cam kết, cycle time thực tế và P90 chặng vận chuyển theo tháng đặt hàng</figcaption></figure>
+
+<h3>3.5. Sản phẩm và đánh giá</h3>
+<p>Hai nhóm ngành lớn nhất là Thể thao, đồ chơi &amp; quà tặng (26,4%) và Nhà cửa &amp; nội thất (25,4%). Khối lượng hàng hầu như không ảnh hưởng đến thời gian vận chuyển.
+Điểm đánh giá trung bình là 4,09, với 57,8% phiếu 5 điểm và 11,5% phiếu 1 điểm.</p>
+
+<h2>4. Tóm tắt</h2>
+<ul>
+<li>Dữ liệu đủ tin cậy: khớp 30/30 kiểm định, mỗi vấn đề ảnh hưởng không quá 1,4% số đơn.</li>
+<li>Tải cao điểm năm 2018 nhiều khả năng sẽ lớn hơn năm 2017. Tháng 11 - 12/2017 là mốc để so sánh.</li>
+<li>Kho tập trung ở Đông Nam, nên khoảng cách ảnh hưởng nhiều đến thời gian giao. Khi so sánh vùng, kho và hãng cần so trong cùng điều kiện và có đủ số đơn.</li>
+<li>Chặng vận chuyển là chặng biến động nhất và tăng mạnh vào 11/2017 và 02 - 03/2018.</li>
+<li>Thời gian cam kết bị rút ngắn, biên an toàn chỉ còn 7 ngày ở 08/2018. Đây là rủi ro cần theo dõi trước Black Friday 2018.</li>
+</ul>
+</body>
+</html>

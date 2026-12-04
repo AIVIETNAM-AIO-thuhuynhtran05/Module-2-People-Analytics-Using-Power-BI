@@ -6,7 +6,7 @@ Project1_Vela/
 ├── data/Vela_P1_Dataset.xlsx     dữ liệu gốc (data/cache/*.pkl: bản đọc nhanh, tự tạo lại nếu xóa)
 ├── EDA_Vela_OTIF.ipynb           notebook EDA (đã chạy, có output)
 ├── figures/                      6 biểu đồ PNG xuất từ notebook
-└── Trùm Supply chain - Submission 1.pdf   báo cáo nộp (Mốc 1)
+└── Trum_Supply_chain_Submission_1.pdf   báo cáo nộp (Mốc 1)
 ```
 
 Phạm vi phân tích: **đơn đặt 01/2017–08/2018** (99.092 / 99.441 đơn). Bỏ 2016 vì quá ít đơn và thiếu tháng 11/2016, bỏ 09–10/2018 vì chỉ còn 20 đơn.
